@@ -1,0 +1,4 @@
+# Condomínio nota março
+
+Painel SaaS de prontidão por cliente para a emissão obrigatoria de documento fiscal eletronico de condomínios e locações a partir de março de 2027.
+Fonte e recorte em data/fonte.json. Licença MIT.

@@ -1,0 +1,9 @@
+{
+  "name": "Condomínio nota março",
+  "short_name": "Condomínio nota março",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f2efe9",
+  "theme_color": "#00695c",
+  "lang": "pt-BR"
+}

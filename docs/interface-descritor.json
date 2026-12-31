@@ -1,0 +1,11 @@
+{
+  "projeto": "condominio-nota-marco",
+  "layout": "quadro",
+  "paleta": [
+    "#f2efe9",
+    "#00695c",
+    "#8d6e00"
+  ],
+  "tipografia": "'Segoe UI', sans-serif",
+  "tipo_modelo": "referencia do tipo"
+}
