@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test tests/core.test.mjs",
+    "test": "node --test tests/core.test.mjs tests/antecipatorios.test.mjs",
     "lint": "node scripts/lint.mjs",
     "check:frescor": "node scripts/check-frescor.mjs",
     "fuzz": "node scripts/fuzz.mjs",
@@ -17,6 +17,13 @@
     "links": "node scripts/verificar-links.mjs",
     "design-lint": "node scripts/design-lint.mjs",
     "build": "node scripts/build.mjs",
-    "mutation": "node scripts/mutation-check.mjs"
+    "mutation": "node scripts/mutation-check.mjs",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='src/core.js' --test-coverage-lines=90 --test-coverage-branches=75 --test-coverage-functions=90 --test tests/core.test.mjs tests/antecipatorios.test.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "gate-visual": "node scripts/gate-visual.mjs",
+    "console-check": "node scripts/console-check.mjs",
+    "links:integros": "python3 scripts/check-links.py",
+    "inventario-api": "node scripts/inventario-api.mjs",
+    "contrato-dados": "node scripts/contrato-dados.mjs"
   }
 }

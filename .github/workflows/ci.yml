@@ -15,6 +15,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 24.24.0}
       - run: npm test
+      - run: npm run test:coverage
+      - run: npm run typecheck
+      - run: npm run inventario-api
+      - run: npm run contrato-dados
+      - run: npm run mutation
+      - name: Injecao de falha de rede (A132)
+        run: python3 scripts/falha-rede-check.py
       - run: npm run lint
       - run: npm run check:frescor
       - run: npm run fuzz
@@ -22,3 +29,69 @@ jobs:
       - run: npm run links
       - run: npm run design-lint
       - run: python3 -m compileall -q scripts src 2>/dev/null || true
+  dependencias:
+    name: Auditoria de dependencias
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0}
+      - name: npm audit do painel e das ferramentas visuais
+        run: |
+          npm audit --audit-level=high
+          npm ci --ignore-scripts --prefix tools-visual
+          npm audit --prefix tools-visual --audit-level=high
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: read, actions: read}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0}
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Gerar SBOM (CycloneDX)
+        working-directory: tools-visual
+        run: npm sbom --sbom-format cyclonedx > ../sbom.cdx.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: {name: sbom-cyclonedx, path: sbom.cdx.json, retention-days: 90}
+  gate-visual:
+    name: Gate visual (axe + regressao visual + matriz)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0}
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Gate visual completo
+        env: {CHROMIUM_EXECUTABLE: /usr/bin/google-chrome}
+        run: npm run gate-visual
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gate-visual-falha
+          path: |
+            tests/visual/atual-*.png
+            tests/visual/diff-*.png
+            tests/visual/matriz/*.png
+          if-no-files-found: ignore
+          retention-days: 30
+  console-check:
+    name: Console silencioso (console-check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 24.24.0}
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Console silencioso
+        env: {CHROMIUM_EXECUTABLE: /usr/bin/google-chrome}
+        run: npm run console-check
