@@ -2,7 +2,7 @@
 
 Painel SaaS de prontidão por cliente para a emissão obrigatoria de documento fiscal eletronico de condomínios e locações a partir de março de 2027.
 
-![CI](https://github.com/ManoelVictorD/condomínio-nota-março/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/ManoelVictorD/condominio-nota-marco/actions/workflows/ci.yml/badge.svg)
 
 ## Dor que resolve
 
@@ -10,7 +10,7 @@ Ato Conjunto RFB e CGIBS 27, de 22/12/2026, empurra para 01/03/2027 a emissão o
 
 ## Como usar
 
-Abra a demonstração em https://manoelvictord.github.io/condomínio-nota-março/ ou rode localmente:
+Abra a demonstração em https://manoelvictord.github.io/condominio-nota-marco/ ou rode localmente:
 
 ```bash
 npm test
